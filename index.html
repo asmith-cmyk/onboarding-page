@@ -488,9 +488,21 @@
     .hover-popup-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
     .hover-popup-columns .hover-popup-col { display: flex; flex-direction: column; gap: 4px; }
     .hover-popup.hover-popup-wide { min-width: 360px; }
+    body { font-family:Arial,sans-serif; background:#f8f8f8; }
+    :root { --green:#65a331; --bg:#f8f8f8; }
+    .production-top { height:64px; background:#f3f3f3; padding:18px 24px; font-weight:700; font-size:22px; }
+    .production-sidebar { position:fixed; top:64px; bottom:0; width:220px; background:#eee; border-right:1px solid #d6d6d6; padding:18px 22px; line-height:3.3; font-size:15px; overflow:auto; }
+    .production-sidebar .selected { color:#65a331; }
+    .page { max-width:none; margin-left:220px; padding:24px; }
+    .top-bar { width:100%; margin-left:0; transform:none; position:relative; background:white; padding:20px; border:1px solid #e0e0e0; border-radius:5px; box-shadow:0 2px 2px #0002; }
+    .basic-info { background:white; border:1px solid #e0e0e0; border-radius:5px; box-shadow:0 2px 2px #0002; }
+    .annotation { display:inline-flex; align-items:center; justify-content:center; border:1px solid #5e8f37; border-radius:50%; background:white; color:#477b25; width:20px; height:20px; font-size:11px; cursor:pointer; vertical-align:middle; }
+    @media(max-width:800px) { .production-sidebar { display:none; } .page { margin-left:0; padding:16px; } .top-bar-right { flex-wrap:wrap; } }
   </style>
 </head>
 <body>
+<div class="production-top">Raptive</div>
+<aside class="production-sidebar" aria-label="Admin navigation">◷　My Activity<br>■　Applications<br><span class="selected">✈　Onboarding</span><br>◉　Sites<br>▦　Organizations<br>♟　Dashboard Alerts<br>▣　Notes<br>●　Users<br>△　Change History<br>⚙　Admin</aside>
 
 <div class="page">
   <!-- Top Bar -->
@@ -510,7 +522,7 @@
       <a href="https://admin.raptive.com/sites/6968f5e6dc282c06f298210c/overview" class="top-bar-link" target="_blank" rel="noopener noreferrer">Site</a>
       <a href="https://admin.raptive.com/applications/1d1028e9-301d-439a-b2d7-f4bd846647d1/overview" class="top-bar-link" target="_blank" rel="noopener noreferrer">Application</a>
       <a href="https://admin.raptive.com/organizations/6968f5e6151a7906f2b5cae5/overview" class="top-bar-link" target="_blank" rel="noopener noreferrer">Organization</a>
-      <button type="button" class="admin-notes-button" onclick="toggleNotesDrawer(true)">Admin notes <span id="admin-notes-count">0</span></button>
+      <button type="button" class="admin-notes-button" onclick="toggleNotesDrawer(true)">Admin notes <span id="admin-notes-count">0</span></button><button type="button" class="annotation" onclick="alert('5. Admin notes are currently available on the Salesforce project but not the opportunity. Onboarding Analysis and Install notes currently require navigating to the application.')">5</button>
       <span class="status-pill install-date" id="install-date-pill" title="Install Date: 3/22/2026"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> <span class="install-date-label">Install Date</span> <span id="install-date-display">3/22/2026</span></span>
       <span class="context-pill" id="self-install-indicator">Self-Install</span>
     </div>
@@ -574,7 +586,7 @@
         </div>
         <div class="more-info-dates-wrap">
           <div class="dates-grid">
-            <div class="more-info-item"><label style="color:var(--text-muted);font-size:10px;text-transform:uppercase;">Actual Start Date</label><input type="date" class="info-date-input" id="actual-start-date" value="2026-02-25"></div>
+            <div class="more-info-item"><label style="color:var(--text-muted);font-size:10px;text-transform:uppercase;">Actual Start Date <button type="button" class="annotation" onclick="alert('1. The Opportunity has no Actual Start Date field. When Zendesk data is available, use the welcome letter sent timestamp to record when the onboarding specialist started the project.')">1</button></label><input type="date" class="info-date-input" id="actual-start-date" value="2026-02-25"></div>
             <div class="more-info-item"><label style="color:var(--text-muted);font-size:10px;text-transform:uppercase;">Notice Date</label><input type="date" class="info-date-input" id="notice-date" value="2026-02-27"></div>
             <div class="more-info-item"><label style="color:var(--text-muted);font-size:10px;text-transform:uppercase;">OWII Macro</label><input type="date" class="info-date-input" id="owii-macro-date" value="2026-03-02"></div>
             <div class="more-info-item"><label style="color:var(--text-muted);font-size:10px;text-transform:uppercase;">Waiting Out Your Notice Macro</label><input type="date" class="info-date-input" id="waiting-notice-macro-date" value="2026-03-05"></div>
@@ -590,20 +602,21 @@
           <div class="creator-growth-header">
             <label class="creator-growth-toggle-label">
               <input type="checkbox" id="creator-growth-toggle" checked>
-              <span class="more-info-subsection-title">Creator Growth</span>
+              <span class="more-info-subsection-title">Opportunity Owner</span> <button type="button" class="annotation" onclick="event.preventDefault();alert('2. Show Opportunity Owner separately from Creator Partnerships Manager, with links to the opportunity and sales handoff.')">2</button>
             </label>
           </div>
           <div class="creator-growth-content" id="creator-growth-content">
             <div class="creator-growth-row">
-              <span>Assisted by Creator Growth —</span>
+              <span>Opportunity Owner —</span>
               <select class="cg-lead-select" id="cg-lead-select">
                 <option value="Carol Edwards" selected>Carol Edwards</option>
                 <option value="Chris Peck">Chris Peck</option>
                 <option value="Antonio Minuta">Antonio Minuta</option>
                 <option value="Janoo Danneeru">Janoo Danneeru</option>
+                <option value="Rob">Rob</option><option value="Brannon">Brannon</option>
               </select>
               <span class="creator-growth-sep">·</span>
-              <a href="https://cafemedia.lightning.force.com/lightning/r/Sales_Handoff__c/a0eQQ000005zQqjYAE/view" target="_blank" rel="noopener noreferrer">Sales Handoff</a>
+              <a href="https://cafemedia.lightning.force.com/lightning/r/Sales_Handoff__c/a0eQQ00000CUuFgYAL/view" target="_blank" rel="noopener noreferrer">Sales Handoff</a> · <a href="https://cafemedia.lightning.force.com/lightning/r/Opportunity/006QQ00001QsL3EYAV/view" target="_blank" rel="noopener noreferrer">Opportunity Link</a>
             </div>
           </div>
         </div>
@@ -929,7 +942,7 @@
   <div class="drop-modal">
     <h2 id="drop-modal-title">Drop this site?</h2>
     <p>Document the reason and setup context before removing this site from onboarding.</p>
-    <div class="drop-field" id="drop-reason-field"><label for="drop-reason">Drop Reason</label><select id="drop-reason" onchange="toggleSelectedNetwork()"><option value="">Select a reason</option><option>Chose Another Provider</option><option>Site no longer eligible</option><option>Creator withdrew</option><option>Project paused</option><option>Other</option></select><span class="field-error">Choose a drop reason.</span></div>
+    <div class="drop-field" id="drop-reason-field"><label for="drop-reason">Drop Reason <button type="button" class="annotation" onclick="alert('3. Proposed integration: dropping a site here should mark its Salesforce Opportunity Closed Lost and sync the drop reason. This prototype does not update Salesforce.')">3</button></label><select id="drop-reason" onchange="toggleSelectedNetwork()"><option value="">Select a reason</option><option>Non-responsive</option><option>Refused ad layout</option><option>Rejected by MCM</option><option>RPM too high</option><option>Fraudulent traffic detected</option><option>Single Page Application</option><option>Refused to share ad performance</option><option>Staying with current ad provider</option><option>Stuck in long-term contract</option><option>Chose Another Provider</option><option>Canceled pre-onboarding</option><option>Never engaged</option><option>Personal Reasons</option><option>Other</option></select><span class="field-error">Choose a drop reason.</span></div>
     <div class="drop-field" id="selected-network-field" style="display:none;"><label for="selected-ad-network">Selected Ad Network</label><input id="selected-ad-network" type="search" list="ad-network-options" placeholder="Search or enter an ad network"><datalist id="ad-network-options"><option value="Mediavine"><option value="Raptive"><option value="Ezoic"><option value="Freestar"><option value="Monumetric"></datalist><span class="field-error">Enter the selected ad network.</span></div>
     <div class="drop-field" id="cancellation-note-field"><label for="setup-cancellation-note">Setup Cancellation Note</label><textarea id="setup-cancellation-note" placeholder="Add the documented cancellation context"></textarea><span class="field-error">A setup cancellation note is required.</span></div>
     <p class="drop-helper">After the site is dropped, future onboarding dates and Self-Install status will be cleared.</p>

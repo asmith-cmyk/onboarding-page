@@ -28,11 +28,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
+      gap: 12px;
       margin-bottom: 20px;
       padding: 12px 0;
       border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       position: sticky;
       top: 0;
       background: var(--bg);
@@ -44,10 +44,10 @@
     .top-bar-left {
       display: flex;
       align-items: center;
-      gap: 16px;
-      flex: 1 1 380px;
-      min-width: min(100%, 380px);
-      flex-wrap: wrap;
+      gap: 12px;
+      flex: 1 0 280px;
+      min-width: 280px;
+      flex-wrap: nowrap;
     }
     .site-identity { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; flex-shrink: 0; }
     .site-name-row { display: flex; align-items: center; gap: 7px; }
@@ -71,7 +71,7 @@
     }
     .top-bar-search {
       flex: 1 1 180px;
-      min-width: 0;
+      min-width: 120px;
       max-width: 360px;
       padding: 6px 12px;
       background: #f3f4f6;
@@ -83,10 +83,9 @@
     .top-bar-right {
       display: flex;
       align-items: center;
-      gap: 16px;
-      flex: 1 1 auto;
-      min-width: 0;
-      flex-wrap: wrap;
+      gap: 12px;
+      flex: 0 0 auto;
+      flex-wrap: nowrap;
       white-space: nowrap;
     }
     .top-bar-link { font-size: 13px; font-weight: 500; color: var(--green); text-decoration: underline; }
@@ -497,10 +496,10 @@
     .production-sidebar { position:fixed; top:64px; bottom:0; width:220px; background:#eee; border-right:1px solid #d6d6d6; padding:18px 22px; line-height:3.3; font-size:15px; overflow:auto; }
     .production-sidebar .selected { color:#65a331; }
     .page { max-width:none; margin-left:220px; padding:24px; }
-    .top-bar { width:100%; margin-left:0; transform:none; position:relative; background:white; padding:20px; border:1px solid #e0e0e0; border-radius:5px; box-shadow:0 2px 2px #0002; }
+    .top-bar { width:100%; margin-left:0; transform:none; position:relative; background:white; padding:20px; border:1px solid #e0e0e0; border-radius:5px; box-shadow:0 2px 2px #0002; overflow-x:auto; }
     .basic-info { background:white; border:1px solid #e0e0e0; border-radius:5px; box-shadow:0 2px 2px #0002; }
     .annotation { display:inline-flex; align-items:center; justify-content:center; border:1px solid #5e8f37; border-radius:50%; background:white; color:#477b25; width:20px; height:20px; font-size:11px; cursor:pointer; vertical-align:middle; }
-    @media(max-width:800px) { .production-sidebar { display:none; } .page { margin-left:0; padding:16px; } .top-bar-right { flex-wrap:wrap; } }
+    @media(max-width:800px) { .production-sidebar { display:none; } .page { margin-left:0; padding:16px; } .top-bar { flex-wrap:wrap; } .top-bar-left { min-width:0; flex:1 1 280px; } .top-bar-right { flex:1 1 100%; flex-wrap:wrap; } }
   </style>
 </head>
 <body>
@@ -527,7 +526,6 @@
       <a href="https://admin.raptive.com/organizations/6968f5e6151a7906f2b5cae5/overview" class="top-bar-link" target="_blank" rel="noopener noreferrer">Organization</a>
       <button type="button" class="admin-notes-button" onclick="toggleNotesDrawer(true)">Admin notes <span id="admin-notes-count">0</span></button><button type="button" class="annotation" onclick="alert('5. Admin notes are currently available on the Salesforce project but not the opportunity. Onboarding Analysis and Install notes currently require navigating to the application.')">5</button>
       <span class="status-pill install-date" id="install-date-pill" title="Close Date: 3/22/2026"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> <span class="install-date-label">Close Date</span> <span id="install-date-display">3/22/2026</span></span>
-      <span class="context-pill" id="self-install-indicator">Self-Install</span>
     </div>
   </div>
 

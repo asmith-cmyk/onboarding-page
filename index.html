@@ -519,7 +519,7 @@
     <div class="top-bar-right">
       <div class="status-indicators">
         <span class="status-field"><label>Site</label><select id="site-status-select" onchange="handleSiteStatusChange(this.value)"><option>Setup</option><option>Install</option><option>Active</option><option>Checkup</option><option>Dropped</option></select></span>
-        <span class="status-field"><label>Project</label><select id="project-status-select" aria-label="Project Status"><option>Planning</option><option selected>Active</option><option>On Hold</option><option>Completed</option><option>Cancelled</option><option>Pending</option></select></span>
+        <span class="status-field"><label for="project-health-select">Project Health</label><select id="project-health-select" onchange="updateProjectHealth(this.value)"><option value="green">On track</option><option value="yellow" selected>At risk</option><option value="red">Off track</option></select></span>
       </div>
       <a href="https://admin.raptive.com/sites/6968f5e6dc282c06f298210c/overview" class="top-bar-link" target="_blank" rel="noopener noreferrer">Site</a>
       <a href="https://admin.raptive.com/applications/1d1028e9-301d-439a-b2d7-f4bd846647d1/overview" class="top-bar-link" target="_blank" rel="noopener noreferrer">Application</a>
@@ -950,6 +950,14 @@
 </div>
 
 <script>
+function updateProjectHealth(value) {
+  var labels = { green: 'On track', yellow: 'At risk', red: 'Off track' };
+  var dot = document.querySelector('.project-health-dot');
+  dot.classList.remove('green', 'red');
+  if (value !== 'yellow') dot.classList.add(value);
+  dot.setAttribute('aria-label', 'Project Health: ' + labels[value]);
+  dot.title = 'Project Health: ' + labels[value];
+}
 function toggleSection(id) {
   const el = document.getElementById('section-' + id);
   if (el) el.classList.toggle('collapsed');

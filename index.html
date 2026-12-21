@@ -45,8 +45,9 @@
       display: flex;
       align-items: center;
       gap: 16px;
-      flex: 1;
-      min-width: 0;
+      flex: 1 1 380px;
+      min-width: min(100%, 380px);
+      flex-wrap: wrap;
     }
     .site-identity { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; flex-shrink: 0; }
     .site-name-row { display: flex; align-items: center; gap: 7px; }
@@ -69,8 +70,8 @@
       gap: 4px;
     }
     .top-bar-search {
-      flex: 1;
-      min-width: 180px;
+      flex: 1 1 180px;
+      min-width: 0;
       max-width: 360px;
       padding: 6px 12px;
       background: #f3f4f6;
@@ -83,7 +84,9 @@
       display: flex;
       align-items: center;
       gap: 16px;
-      flex-wrap: nowrap;
+      flex: 1 1 auto;
+      min-width: 0;
+      flex-wrap: wrap;
       white-space: nowrap;
     }
     .top-bar-link { font-size: 13px; font-weight: 500; color: var(--green); text-decoration: underline; }
